@@ -59,7 +59,6 @@ in
     hl.on("hyprland.start", function()
         hl.exec_cmd("${startWallpaper}")
         hl.exec_cmd("${startQuickshell}")
-        hl.exec_cmd("vicinae server")
     end)
 
     -- LOOK AND FEEL --
@@ -133,7 +132,6 @@ in
 
     -- KEYBINDINGS --
     hl.bind(mod .. " + Return", hl.dsp.exec_cmd(terminal))
-    hl.bind(mod .. " + D", hl.dsp.exec_cmd("vicinae toggle"))
     hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd("${flameshot}/bin/flameshot gui"))
     hl.bind("ALT + SHIFT + Q", hl.dsp.window.close())
     hl.bind("ALT + L", hl.dsp.exec_cmd("qs ipc call session lock"))

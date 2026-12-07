@@ -32,7 +32,6 @@
   };
 
   home.packages = with pkgs; [
-    vicinae
     inputs.spotifast.packages.${pkgs.stdenv.hostPlatform.system}.default
     discord
     ani-cli
@@ -83,21 +82,6 @@
       "${config.home.homeDirectory}/nixos-config/hosts/desktop/wallpapers"
   );
 
-  systemd.user.services.vicinae = {
-    Unit = {
-      Description = "Vicinae launcher daemon";
-      After = [ "sway-session.target" ];
-      PartOf = [ "sway-session.target" ];
-    };
-
-    Service = {
-      ExecStart = "${pkgs.vicinae}/bin/vicinae server --replace";
-      Restart = "on-failure";
-      RestartSec = 2;
-    };
-
-    Install.WantedBy = [ "sway-session.target" ];
-  };
 
   services.flameshot = {
     enable = true;

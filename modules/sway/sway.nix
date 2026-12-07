@@ -122,7 +122,7 @@ in
         "${mod}+Shift+e" = null; # exit sway shortcut
 
         # set custom bindings
-        "${mod}+d" = "exec vicinae toggle"; # toggle launcher
+        "${mod}+d" = "exec clippit-shell lancador"; # toggle launcher
         "${mod}+Return" = "exec ${config.wayland.windowManager.sway.config.terminal}"; # open terminal
         "${mod}+Shift+s" = "exec ${flameshot}/bin/flameshot gui"; # screenshot
         "Mod1+Shift+q" = "kill"; # kill focused app

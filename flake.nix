@@ -29,6 +29,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Testing the Quickshell interface of Clippit (branch feat/quickshell). Only committed changes are seen;
+    # after a new commit there: nix flake update clippit
+    clippit = {
+      url = "git+file:///home/kappke/projects/work/Clippit?ref=feat/temas";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, ... }@inputs: {

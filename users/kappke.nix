@@ -11,6 +11,7 @@
     ../modules/zen-browser/zen-browser.nix
     ../modules/octapus-db/octapus-db.nix
     ../modules/distrobox/distrobox.nix
+    ../modules/clippit/clippit.nix
   ];
 
   programs.ghostty = {
@@ -24,7 +25,6 @@
   };
 
   home.packages = with pkgs; [
-    vicinae
     inputs.spotifast.packages.${pkgs.stdenv.hostPlatform.system}.default
     discord
     ani-cli
