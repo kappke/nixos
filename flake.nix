@@ -29,6 +29,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    aagl = {
+      url = "github:ezKEa/aagl-gtk-on-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Testing the Quickshell interface of Clippit (branch feat/quickshell). Only committed changes are seen;
     # after a new commit there: nix flake update clippit
     clippit = {
@@ -41,6 +46,7 @@
     nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
       specialArgs = {inherit inputs;};
       modules = [
+        inputs.aagl.nixosModules.default
         ./hosts/laptop/configuration.nix
       ];
     };

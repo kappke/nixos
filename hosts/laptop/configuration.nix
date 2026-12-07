@@ -83,7 +83,13 @@ in
 
   programs.dconf.enable = true;
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    substituters = [ "https://ezkea.cachix.org" ];
+    trusted-public-keys = [ "ezkea.cachix.org-1:ioBmUbJTZIKsHmWWXG0Q/ZxV5fMMgZqDHOflGp2OI/E=" ];
+  };
+
+  programs.anime-game-launcher.enable = true;
 
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
   networking.hostName = "kappke"; # Define your hostname.
