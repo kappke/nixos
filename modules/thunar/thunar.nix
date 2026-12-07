@@ -79,6 +79,8 @@
     FileManager=Thunar
   '';
 
+  dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+
   # GTK settings for better file picker integration
   gtk = {
     enable = true;

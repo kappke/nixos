@@ -81,6 +81,8 @@ in
     # loader.timeout = 0;
   };
 
+  programs.dconf.enable = true;
+
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.

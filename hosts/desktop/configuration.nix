@@ -41,6 +41,8 @@
     kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" "uinput" ];
   };
 
+  programs.dconf.enable = true;
+
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   networking.hostName = "kappke-desktop"; # Define your hostname.
