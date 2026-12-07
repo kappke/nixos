@@ -25,6 +25,14 @@
       # One process per launch, so each window gets the current environment
       # (a long-lived instance kept GTK_IM_MODULE=cedilla and dropped dead keys).
       gtk-single-instance = false;
+      # orchard: Super+B / Super+S send Alt+B / Alt+S (toggle the sidebar),
+      # Super+Tab / Super+Shift+Tab send Alt+Tab / Alt+Shift+Tab (cycle panes)
+      keybind = [
+        "super+b=text:\\x1bb"
+        "super+s=text:\\x1bs"
+        "super+tab=text:\\x1b\\t"
+        "super+shift+tab=text:\\x1b\\x1b[Z"
+      ];
     };
   };
 
