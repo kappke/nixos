@@ -97,6 +97,7 @@ in
   networking.networkmanager.wifi.powersave = false; 
   networking.firewall.trustedInterfaces = [ "docker0" "tailscale0" ];
   networking.firewall.allowedTCPPorts = [ 8080 ];
+  networking.firewall.allowedUDPPorts = [ 4242 ];
 
   boot.extraModprobeConfig = ''
     options rtw88_pci disable_aspm=1

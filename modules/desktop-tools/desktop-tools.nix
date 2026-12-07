@@ -13,5 +13,6 @@
     pulseaudio
     brightnessctl
     wl-clipboard
+    lan-mouse
   ];
 }

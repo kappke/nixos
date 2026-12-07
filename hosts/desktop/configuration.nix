@@ -50,7 +50,7 @@
   networking.networkmanager.dns = "systemd-resolved";
   networking.firewall.trustedInterfaces = [ "docker0" ];
   networking.firewall.allowedTCPPorts = [ 22 8080 ];
-  networking.firewall.allowedUDPPorts = [ 9993 ];
+  networking.firewall.allowedUDPPorts = [ 4242 9993 ];
 
   services.openssh = {
     enable = true;

@@ -27,6 +27,17 @@ let
     export QT_PLUGIN_PATH="${pkgs.qt6.qtimageformats}/lib/qt-6/plugins"
     exec ${pkgs.quickshell}/bin/quickshell --config desktop-shell
   '';
+  # Restart loop: at hyprland.start the input-capture portal may not be up yet, so the
+  # daemon can exit early; output goes to a log because exec_cmd discards it.
+  startLanMouse = pkgs.writeShellScript "hyprland-start-lan-mouse" ''
+    logDir="''${XDG_STATE_HOME:-$HOME/.local/state}/lan-mouse"
+    mkdir -p "$logDir"
+    while true; do
+      ${pkgs.lan-mouse}/bin/lan-mouse daemon >> "$logDir/daemon.log" 2>&1
+      echo "[$(date -Is)] daemon exited with $?, restarting" >> "$logDir/daemon.log"
+      sleep 3
+    done
+  '';
 in
 {
   options.hyprland.extraConfig = lib.mkOption {
@@ -59,6 +70,7 @@ in
     hl.on("hyprland.start", function()
         hl.exec_cmd("${startWallpaper}")
         hl.exec_cmd("${startQuickshell}")
+        hl.exec_cmd("${startLanMouse}")
     end)
 
     -- LOOK AND FEEL --
