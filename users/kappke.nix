@@ -46,6 +46,7 @@
     live-server
     mosh
     tokei
+    uv
     zenity
 
     # work related 
