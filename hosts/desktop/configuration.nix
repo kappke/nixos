@@ -81,13 +81,6 @@
   };
 
   services.displayManager.sddm.enable = true;
-  programs.sway = {
-    enable = true;
-    package = pkgs.sway;
-    extraOptions = [ "--unsupported-gpu" ];
-    wrapperFeatures.gtk = true;
-  };
-
   programs.hyprland.enable = true;
 
   services.gvfs.enable = true;
@@ -103,10 +96,6 @@
       xdg-desktop-portal-gtk
       xdg-desktop-portal-wlr
     ];
-    config.sway = {
-      default = lib.mkForce [ "wlr" "gtk" ];
-      "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
-    };
     config.hyprland."org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
   };
 

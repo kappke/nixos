@@ -3,7 +3,8 @@
 {
   imports = [
     ./common.nix
-    ../modules/sway/sway.nix
+    ../modules/desktop-tools/desktop-tools.nix
+    ../modules/xcompose/xcompose.nix
     ../modules/hyprland/hyprland.nix
     ../modules/quickshell/desktop-shell.nix
     ../modules/thunar/thunar.nix
@@ -12,13 +13,6 @@
     ../modules/nvim/nvim.nix
     ../modules/distrobox/distrobox.nix
   ];
-
-  # Use the NVIDIA-compatible wrapper installed by the NixOS Sway module.
-  wayland.windowManager.sway.package = lib.mkForce null;
-  wayland.windowManager.sway.config.output."DP-2" = {
-    mode = "2560x1080@74.991Hz";
-    adaptive_sync = "on";
-  };
 
   hyprland.extraConfig = ''
     hl.monitor({ output = "DP-2", mode = "2560x1080@74.991", position = "0x0", scale = 1, vrr = 1 })

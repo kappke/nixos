@@ -1,11 +1,7 @@
 { config, pkgs, lib, ... }:
 
 {
-  home.file.".XCompose".text = ''
-    include "%L"
-    <dead_acute> <C> : "Ç" Ccedilla
-    <dead_acute> <c> : "ç" ccedilla
-  '';
+  imports = [ ../xcompose/xcompose.nix ];
 
   xsession.enable = true;
 

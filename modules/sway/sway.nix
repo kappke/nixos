@@ -29,25 +29,20 @@ let
               }
           }
 
-          // Capture Active Monitor: auto-select monitor under cursor' \
-        --replace-fail 'int minX = 0, minY = 0;' 'int minX = screens.first()->geometry().x(), minY = screens.first()->geometry().y();'
+          // Capture Active Monitor: auto-select monitor under cursor'
     '';
   });
 in
 {
-  services.flameshot = {
-    enable = true;
-    package = flameshot;
-  };
+  imports = [
+    ../desktop-tools/desktop-tools.nix
+    ../xcompose/xcompose.nix
+  ];
 
-  home.file.".XCompose".text = ''
-    include "%L"
-    <dead_acute> <C> : "Ç" Ccedilla
-    <dead_acute> <c> : "ç" ccedilla
-  '';
+  services.flameshot.package = flameshot;
 
   wayland.windowManager.sway = {
-    enable = true;
+    enable = false;
     package = pkgs.sway;
     extraOptions = [ "--unsupported-gpu" ];
 
@@ -145,13 +140,4 @@ in
       };
     };
   };
-
-  home.packages = with pkgs; [
-    grim
-    slurp
-    playerctl
-    pulseaudio
-    brightnessctl
-    wl-clipboard
-  ];
 }

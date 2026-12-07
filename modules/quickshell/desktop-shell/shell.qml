@@ -502,7 +502,7 @@ ShellRoot {
                 onActionRequested: function(action) {
                     panel.closePopup();
                     if (action === "logout")
-                        Quickshell.execDetached(["swaymsg", "exit"]);
+                        Quickshell.execDetached(["sh", "-c", "hyprctl dispatch exit || swaymsg exit"]);
                     else if (action === "suspend")
                         Quickshell.execDetached(["systemctl", "suspend"]);
                     else if (action === "reboot")

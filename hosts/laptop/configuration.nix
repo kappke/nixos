@@ -34,7 +34,6 @@ in
   };
 
   environment.etc."greetd/environments".text = ''
-    sway
     start-hyprland
     bash
   '';
@@ -118,10 +117,6 @@ in
       xdg-desktop-portal-gtk
       xdg-desktop-portal-wlr
     ];
-    config.sway = {
-      default = [ "wlr" "gtk" ];
-      "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
-    };
     config.hyprland."org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
   };
 
