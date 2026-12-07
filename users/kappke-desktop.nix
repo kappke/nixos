@@ -28,6 +28,9 @@
       window-padding-y = 8;
       background = "#0a0a0a";
       foreground = "#e6e8ee";
+      # One process per launch, so each window gets the current environment
+      # (a long-lived instance kept GTK_IM_MODULE=cedilla and dropped dead keys).
+      gtk-single-instance = false;
     };
   };
 

@@ -2,7 +2,7 @@
 
 let
   cfg = config.hyprland;
-  terminal = "ghostty";
+  terminal = "env GTK_IM_MODULE=simple ghostty"; # GTK4 has no "cedilla" IM module: dead keys would be dropped
 
   flameshot = config.services.flameshot.package;
 
