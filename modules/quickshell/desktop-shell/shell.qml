@@ -64,6 +64,9 @@ ShellRoot {
             "appName": appName,
             "expiresAt": Date.now() + 3000
         });
+        notification.closed.connect(function() {
+            shellRoot.dismissIncomingNotification(notification);
+        });
         shellRoot.incomingNotifications = pending.slice(-3);
     }
 
