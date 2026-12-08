@@ -4,11 +4,14 @@ import Quickshell.Io
 import Quickshell.Hyprland
 
 // Hyprland only: lists outputs and applies layouts through `hyprctl eval` (Lua config API).
-// Layouts are runtime-only; kanshi is stopped while they apply and restarted on the next hotplug.
+// Layouts are runtime-only; kanshi is stopped while they apply and started again when an output
+// is plugged or unplugged.
 Item {
     id: root
 
     property var monitors: []
+    // Names of every connected output, enabled or not; null until the first listing.
+    property var connectedOutputs: null
     // "extend" or "mirror"; derived from the compositor state.
     property string layout: "extend"
     // Where the secondary outputs go relative to the primary one when extending.
@@ -53,6 +56,14 @@ Item {
                 };
             });
             root.monitors = list;
+
+            // Enabling or disabling an output also fires monitoradded/monitorremoved, so only a
+            // change in the connected set counts as hotplug. Starting kanshi on a manual toggle
+            // would re-apply its profile and switch the output straight back.
+            const connected = list.map(function(m) { return m.name; }).sort().join(",");
+            if (root.connectedOutputs !== null && connected !== root.connectedOutputs)
+                Quickshell.execDetached(["systemctl", "--user", "start", "kanshi"]);
+            root.connectedOutputs = connected;
             root.layout = list.some(function(m) { return !m.disabled && m.mirrorOf !== "none"; }) ? "mirror" : "extend";
 
             if (root.recovering) {
@@ -87,7 +98,7 @@ Item {
 
     // kanshi re-applies its profile as soon as the layout drifts from it, which undoes
     // manual changes (a switched-off output could never be turned back on). Stop it while
-    // the layout is managed here; hotplug starts it again.
+    // the layout is managed here; hotplug starts it again (see parse).
     function run(statements) {
         Quickshell.execDetached(["sh", "-c", 'systemctl --user stop kanshi; exec hyprctl eval "$1"', "sh", statements.join("\n")]);
         refreshTimer.restart();
@@ -219,7 +230,6 @@ Item {
         function onRawEvent(event) {
             if (event.name === "monitoradded" || event.name === "monitoraddedv2"
                     || event.name === "monitorremoved" || event.name === "monitorremovedv2") {
-                Quickshell.execDetached(["systemctl", "--user", "restart", "kanshi"]);
                 refreshTimer.restart();
             }
 
