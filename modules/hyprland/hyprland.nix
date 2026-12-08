@@ -22,6 +22,15 @@ let
     exec set-wallpaper "$wallpaper"
   '';
 
+  # Flameshot can't find the cursor's monitor on Wayland and asks instead. Its screen index
+  # follows the wl_output registry order, which can differ from Hyprland's monitor ids.
+  screenshotFocusedMonitor = pkgs.writeShellScript "hyprland-screenshot-focused-monitor" ''
+    focused=$(hyprctl monitors -j | ${pkgs.jq}/bin/jq -r '.[] | select(.focused) | .name')
+    screen=$(${pkgs.wayland-utils}/bin/wayland-info -i wl_output \
+      | ${pkgs.gawk}/bin/awk -v focused="$focused" '$1 == "name:" { if ($2 == focused) { print n + 0; exit } n++ }')
+    exec ${flameshot}/bin/flameshot screen --number "''${screen:-0}" --edit
+  '';
+
   startQuickshell = pkgs.writeShellScript "hyprland-start-quickshell" ''
     export XDG_CONFIG_HOME="$HOME/.config"
     export QT_PLUGIN_PATH="${pkgs.qt6.qtimageformats}/lib/qt-6/plugins"
@@ -149,7 +158,7 @@ in
 
     -- KEYBINDINGS --
     hl.bind(mod .. " + Return", hl.dsp.exec_cmd(terminal))
-    hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd("${flameshot}/bin/flameshot gui"))
+    hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd("${screenshotFocusedMonitor}"))
     hl.bind("ALT + SHIFT + Q", hl.dsp.window.close())
     hl.bind("ALT + L", hl.dsp.exec_cmd("qs ipc call session lock"))
     hl.bind(mod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprctl reload"))
