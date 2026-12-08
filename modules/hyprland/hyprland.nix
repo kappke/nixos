@@ -116,6 +116,8 @@ in
     -- Apps asking for fullscreen are maximized below the bar and told they are fullscreen
     -- (so browsers still hide their chrome). Videos, games and players keep covering the bar.
     local coverClasses = { "^mpv$", "^vlc$", "^steam_app_", "^gamescope", "^Minecraft", "flameshot" }
+    -- Flameshot maps its capture window with an empty class, so only the title identifies it.
+    local coverTitles = { "^flameshot$" }
     local forcedCover = {}
 
     local function coversBar(w)
@@ -123,6 +125,9 @@ in
         if w.content_type == "video" or w.content_type == "game" then return true end
         for _, pattern in ipairs(coverClasses) do
             if string.find(w.class, pattern) then return true end
+        end
+        for _, pattern in ipairs(coverTitles) do
+            if string.find(w.title, pattern) then return true end
         end
         return false
     end
@@ -204,7 +209,7 @@ in
     -- WINDOW RULES --
     hl.window_rule({
         name = "flameshot-fullscreen",
-        match = { class = "[Ff]lameshot" },
+        match = { title = "^flameshot$" },
         float = true,
         fullscreen = true,
     })
