@@ -98,7 +98,7 @@ in
         decoration = {
             rounding = 8,
             shadow = { enabled = false },
-            blur = { enabled = false },
+            blur = { enabled = true, size = 7, passes = 1 },
         },
 
         animations = { enabled = false },

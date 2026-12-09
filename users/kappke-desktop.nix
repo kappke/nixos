@@ -28,6 +28,11 @@
       window-padding-y = 8;
       background = "#0a0a0a";
       foreground = "#e6e8ee";
+      background-opacity = 0.85;
+      # TUIs like orchard paint an explicit background on every cell, which ignores background-opacity
+      background-opacity-cells = true;
+      # GTK 4.24+ asks the compositor for blur through ext-background-effect-v1 and requests none by default
+      background-blur = true;
       # One process per launch, so each window gets the current environment
       # (a long-lived instance kept GTK_IM_MODULE=cedilla and dropped dead keys).
       gtk-single-instance = false;
