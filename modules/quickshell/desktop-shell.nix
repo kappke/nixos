@@ -7,6 +7,16 @@ let
   chatgptUsage = pkgs.writeScriptBin "chatgpt-usage" (
     "#!${pkgs.python3}/bin/python3\n" + builtins.readFile ./chatgpt-usage.py
   );
+  ghosttyColorsFile = "${config.home.homeDirectory}/.config/ghostty/wallpaper-colors";
+  # Videos keep the palette of the last image wallpaper.
+  updateGhosttyColors = pkgs.writeShellScript "update-ghostty-colors" ''
+    tmp="${ghosttyColorsFile}.tmp"
+    ${pkgs.wallust}/bin/wallust run --no-config --skip-sequences --quiet --print-scheme "$1" \
+      | ${pkgs.gawk}/bin/awk '/^#/ { i = n++; if (i !~ /^(1|2|9|10)$/) printf "palette = %d=%s\n", i, $0 }' > "$tmp" \
+      && [ -s "$tmp" ] && mv "$tmp" "${ghosttyColorsFile}"
+    # SIGUSR2 makes running Ghostty instances reload their config
+    ${pkgs.procps}/bin/pkill -USR2 -x ghostty || true
+  '';
   # Images go through awww; videos are played by mpvpaper on top of it.
   setWallpaper = pkgs.writeShellScriptBin "set-wallpaper" ''
     wallpaper="$1"
@@ -18,6 +28,7 @@ let
         exec ${pkgs.mpvpaper}/bin/mpvpaper -o "no-audio loop hwdec=auto panscan=1.0" ALL "$wallpaper"
         ;;
       *)
+        ${updateGhosttyColors} "$wallpaper" &
         exec ${pkgs.awww}/bin/awww img "$@" "$wallpaper"
         ;;
     esac
@@ -51,6 +62,16 @@ in
     pkgs.wl-clipboard
     giphySearch
     chatgptUsage
+  ];
+
+  # "?" makes the include optional, so Ghostty still starts before the first palette exists.
+  programs.ghostty.settings.config-file = "?${ghosttyColorsFile}";
+  # Red and green carry meaning (errors, deletions, success), so they stay fixed instead of following the wallpaper.
+  programs.ghostty.settings.palette = [
+    "1=#e06c75"
+    "2=#98c379"
+    "9=#ff7b86"
+    "10=#b5e890"
   ];
 
   home.file.".config/quickshell/desktop-shell".source = ./desktop-shell;
