@@ -32,6 +32,9 @@ ShellRoot {
 
     property bool idleLockEnabled: true
     property int idleLockTimeout: 300
+    property int idleScreenOffTimeout: 300
+    property int idleSuspendTimeout: 1800
+    readonly property bool isLaptop: UPower.displayDevice.ready && UPower.displayDevice.isLaptopBattery
     property var incomingNotifications: []
     readonly property var persistentWorkspaces: [
         { "name": "1" },
@@ -133,6 +136,20 @@ ShellRoot {
         timeout: shellRoot.idleLockTimeout
         respectInhibitors: true
         onIsIdleChanged: if (isIdle && shellRoot.idleLockEnabled) sessionLock.requestLock()
+    }
+
+    IdleMonitor {
+        enabled: shellRoot.idleLockEnabled && shellRoot.isLaptop
+        timeout: shellRoot.idleScreenOffTimeout
+        respectInhibitors: true
+        onIsIdleChanged: Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.dpms({ action = \"" + (isIdle ? "off" : "on") + "\" })"])
+    }
+
+    IdleMonitor {
+        enabled: shellRoot.idleLockEnabled && shellRoot.isLaptop
+        timeout: shellRoot.idleSuspendTimeout
+        respectInhibitors: true
+        onIsIdleChanged: if (isIdle) Quickshell.execDetached(["systemctl", "suspend"])
     }
 
     IpcHandler {
